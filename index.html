@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz: Sei un Lupo Solitario o Carne da Macello? — Spirito Indomito</title>
+</head>
+<body style="margin:0;padding:24px 12px;background:#0f172a;color:#f1f5f9;min-height:100vh;box-sizing:border-box;">
+  <div style="max-width:760px;margin:0 auto;">
+<!-- Struttura Quiz con Layout Flexbox anti-sovrapposizione -->
+<div id="quiz-wrapper-tattico">
+    <style>
+        /* Reset di base per il wrapper */
+        #quiz-wrapper-tattico {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            width: 100%;
+            display: block;
+            box-sizing: border-box;
+            line-height: 1.5;
+        }
+
+        /* Contenitore Principale */
+        #quiz-container {
+            max-width: 800px;
+            margin: 30px auto;
+            background-color: #2a2a2a;
+            color: #e0e0e0;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Nasconde elementi */
+        .hidden { display: none !important; }
+
+        /* Tipografia */
+        #quiz-container h1 {
+            font-size: 2em;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 20px 0;
+        }
+        
+        #quiz-container h2 {
+            font-size: 1.4em;
+            color: #fff;
+            margin: 0 0 15px 0;
+        }
+
+        #quiz-container p {
+            font-size: 1.1em;
+            color: #ccc;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        /* Layout Schermata Risultati (Flexbox Verticale) */
+        #result-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Punteggio */
+        .score-box {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #6B8E23;
+            margin-bottom: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #score-text {
+            font-size: 2.8em;
+            font-weight: 800;
+            color: #6B8E23;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        #result-summary {
+            font-size: 1.2em;
+            color: #fff;
+            text-align: center !important; /* Forza il centro per il riepilogo */
+        }
+
+        /* Pulsanti Quiz */
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            margin: 10px 0;
+            font-size: 1.05em;
+            font-weight: 500;
+            text-align: left;
+            color: #ffffff;
+            background-color: #444;
+            border: 1px solid #555;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .quiz-btn:hover:not(:disabled) { background-color: #555; border-color: #777; }
+        .quiz-btn.correct { background-color: #28a745 !important; border-color: #28a745 !important; color: #fff; }
+        .quiz-btn.wrong { background-color: #dc3545 !important; border-color: #dc3545 !important; color: #fff; }
+
+        /* Pulsanti Controllo */
+        .control-btn {
+            background-color: #6B8E23;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 300px;
+        }
+        .control-btn:hover { background-color: #557a15; }
+
+        /* Sezione Social */
+        #share-section {
+            width: 100%;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #share-section h3 {
+            color: #fff;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .share-buttons-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .share-btn {
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+            cursor: pointer;
+            text-decoration: none;
+            flex: 1 1 auto;
+            min-width: 100px;
+            max-width: 160px;
+            text-align: center;
+        }
+
+        .bg-wa { background-color: #25D366; }
+        .bg-fb { background-color: #1877F2; }
+        .bg-tw { background-color: #000000; border: 1px solid #333; }
+        .bg-tg { background-color: #0088cc; }
+        .bg-in { background-color: #0077b5; }
+
+        /* Link Home */
+        .home-link {
+            display: block;
+            text-align: center;
+            margin: 20px auto;
+            color: #6B8E23;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.1em;
+        }
+        .home-link:hover { text-decoration: underline; }
+
+    </style>
+
+    <a class="home-link" href="http://www.spiritoindomito.it">&laquo; Torna al Blog Spirito Indomito</a>
+
+    <div id="quiz-container">
+        
+        <!-- START SCREEN -->
+        <div id="start-screen">
+            <h1>Test: Mindset & Medicina Tattica</h1>
+            <p>Hai la mentalità giusta per sopravvivere da solo? Mettiti alla prova su O.O.D.A. e M.A.R.C.H.</p>
+            <button id="start-button" class="control-btn">Inizia il Test</button>
+            <p style="font-size: 0.85em; color: #888; margin-top: 20px; border-top: 1px solid #444; padding-top: 10px;">
+                Disclaimer: Questo test è fornito a scopo esclusivamente informativo, educativo e di intrattenimento. Le informazioni e le procedure descritte (inclusi riferimenti a manovre mediche tattiche come l'uso di tornelli, zaffaggio, ecc.) si riferiscono a protocolli di emergenza estrema (es. TCCC/TECC) che richiedono obbligatoriamente una formazione professionale certificata. L'autore declina ogni responsabilità per eventuali danni a persone o cose derivanti dall'uso improprio delle informazioni qui contenute o da tentativi di auto-medicazione senza le dovute competenze. In caso di emergenza reale, contattare sempre e immediatamente i servizi di soccorso professionale. Nessun dato dell'utente viene memorizzato da questo test.
+            </p>
+        </div>
+
+        <!-- QUESTION SCREEN -->
+        <div id="question-screen" class="hidden">
+            <div style="text-align: right; color: #888; font-size: 0.9em; margin-bottom: 10px;" id="question-counter">Domanda 1/15</div>
+            <h2 id="question-text">Domanda...</h2>
+            <div id="answer-buttons"></div>
+            <div id="feedback-text" class="hidden" style="background:#333; padding:15px; margin-top:15px; border-left: 4px solid #6B8E23; text-align:left;"></div>
+            <button id="next-button" class="control-btn hidden">Prossima</button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <!-- Nota: style="display:none" viene gestito via classe 'hidden' nel CSS, ma il flex qui sotto forza il layout -->
+        <div id="result-screen" class="hidden">
+            <h1>Test Completato!</h1>
+            
+            <div class="score-box">
+                <span style="display:block; font-size: 1em; color:#aaa; margin-bottom:5px;">Il tuo punteggio:</span>
+                <span id="score-text">0 / 15</span>
+                <p id="result-summary" style="margin:0; padding-top:10px; border-top:1px solid #555; color: #fff;"></p>
+            </div>
+
+            <div id="share-section">
+                <h3>Condividi il tuo risultato:</h3>
+                <div class="share-buttons-row">
+                    <button class="share-btn bg-wa" onclick="window.shareSocial('whatsapp')">WhatsApp</button>
+                    <button class="share-btn bg-fb" onclick="window.shareSocial('facebook')">Facebook</button>
+                    <button class="share-btn bg-tw" onclick="window.shareSocial('twitter')">X / Twitter</button>
+                    <button class="share-btn bg-tg" onclick="window.shareSocial('telegram')">Telegram</button>
+                    <button class="share-btn bg-in" onclick="window.shareSocial('linkedin')">LinkedIn</button>
+                </div>
+            </div>
+
+            <button id="restart-button" class="control-btn">Riprova il Test</button>
+        </div>
+
+    </div>
+
+    <script>
+        // VARIABILI GLOBALI PER LA CONDIVISIONE
+        window.finalResultText = "";
+        window.currentPageUrl = window.location.href;
+
+        // Funzione di condivisione globale
+        window.shareSocial = function(platform) {
+            var text = encodeURIComponent(window.finalResultText);
+            var url = encodeURIComponent(window.currentPageUrl);
+            var link = "";
+
+            if (platform === 'whatsapp') {
+                link = "https://api.whatsapp.com/send?text=" + text + " " + url;
+            } else if (platform === 'facebook') {
+                // Facebook accetta solo URL
+                link = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+            } else if (platform === 'twitter') {
+                link = "https://twitter.com/intent/tweet?text=" + text + "&url=" + url;
+            } else if (platform === 'telegram') {
+                link = "https://t.me/share/url?url=" + url + "&text=" + text;
+            } else if (platform === 'linkedin') {
+                link = "https://www.linkedin.com/sharing/share-offsite/?url=" + url;
+            }
+
+            if (link) {
+                window.open(link, '_blank');
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            var questions = [
+                { q: "Cos'è il \"Pregiudizio di Normalità\"?", a: [
+                    { t: "Capacità di rimanere calmi", c: false, r: "No, è un difetto cognitivo." },
+                    { t: "Sottovalutare un pericolo per mantenere lo status quo", c: true, r: "Esatto. Il cervello nega il pericolo per risparmiare energia." },
+                    { t: "Tecnica di respirazione", c: false, r: "No, è un bias cognitivo involontario." },
+                    { t: "Seguire la folla", c: false, r: "Quella è riprova sociale." }
+                ]},
+                { q: "Cosa significa O.O.D.A.?", a: [
+                    { t: "Organizza, Ordina, Dirigi, Attacca", c: false, r: "Errato." },
+                    { t: "Osserva, Orienta, Decidi, Agisci", c: true, r: "Corretto. È il ciclo decisionale di combattimento." },
+                    { t: "Ostacola, Occulta, Difendi, Arretra", c: false, r: "Errato." },
+                    { t: "Osserva, Ometti, Distrai, Aggira", c: false, r: "Errato." }
+                ]},
+                { q: "Regola 10/80/10: come reagisce l'80% delle persone?", a: [
+                    { t: "Reagisce lucidamente", c: false, r: "Solo il 10% lo fa." },
+                    { t: "Va nel panico isterico", c: false, r: "Solo il 10% va in isteria." },
+                    { t: "Si congela (stordimento passivo)", c: true, r: "Esatto. La maggioranza si blocca." },
+                    { t: "Chiama i soccorsi", c: false, r: "No, solitamente attendono." }
+                ]},
+                { q: "Cos'è la Consapevolezza Situazionale entrando in un locale?", a: [
+                    { t: "Memorizzare i volti", c: false, r: "Non prioritario." },
+                    { t: "Individuare uscite e ripari subito", c: true, r: "Esatto. Avere un piano prima che succeda qualcosa." },
+                    { t: "Controllare il menù", c: false, r: "Irrilevante." },
+                    { t: "Essere aggressivi", c: false, r: "No, bisogna essere discreti." }
+                ]},
+                { q: "Differenza tra ABC (civile) e MARCH (tattico)?", a: [
+                    { t: "MARCH dà priorità alle Vie Aeree", c: false, r: "No." },
+                    { t: "MARCH dà priorità all'Emorragia Massiva", c: true, r: "Corretto. Si muore prima dissanguati." },
+                    { t: "ABC è per le armi da fuoco", c: false, r: "No, ABC è civile." },
+                    { t: "Nessuna differenza", c: false, r: "L'ordine è diverso." }
+                ]},
+                { q: "Strumento principale per Emorragia Massiva su arto?", a: [
+                    { t: "Garze sterili", c: false, r: "Insufficienti." },
+                    { t: "Tornello (CAT)", c: true, r: "Unico efficace per chiudere l'arteria." },
+                    { t: "Punti di sutura", c: false, r: "Troppo lenti." },
+                    { t: "Ghiaccio", c: false, r: "Inefficace." }
+                ]},
+                { q: "Come si applica il tornello?", a: [
+                    { t: "Sopra la ferita, lento", c: false, r: "Deve essere stretto." },
+                    { t: "Alto e Stretto (radice dell'arto)", c: true, r: "Per comprimere l'arteria contro l'osso a monte." },
+                    { t: "Sotto la ferita", c: false, r: "Inutile." },
+                    { t: "Solo come ultima risorsa", c: false, r: "In tattico è la prima risorsa." }
+                ]},
+                { q: "Cos'è lo Zaffaggio (Wound Packing)?", a: [
+                    { t: "Cerotto compressivo", c: false, r: "No." },
+                    { t: "Inserire garze nella ferita (collo/inguine)", c: true, r: "Per premere l'arteria dove il tornello non arriva." },
+                    { t: "Lavare con acqua", c: false, r: "No." },
+                    { t: "Cucire la ferita", c: false, r: "No." }
+                ]},
+                { q: "Come si tratta un Pneumotorace (lettera R)?", a: [
+                    { t: "Chest Seal (adesivo valvolare)", c: true, r: "Sigilla il buco impedendo all'aria di entrare." },
+                    { t: "Bere acqua", c: false, r: "Pericoloso." },
+                    { t: "Massaggio cardiaco", c: false, r: "Peggiora la situazione." },
+                    { t: "Zaffare il torace", c: false, r: "Mai zaffare il torace!" }
+                ]},
+                { q: "Triade Letale:", a: [
+                    { t: "Fame, Sete, Sonno", c: false, r: "No." },
+                    { t: "Panico, Dolore, Shock", c: false, r: "No." },
+                    { t: "Ipotermia, Acidosi, Coagulopatia", c: true, r: "Il freddo impedisce la coagulazione." },
+                    { t: "Emorragia, Infezione, Cancrena", c: false, r: "No." }
+                ]},
+                { q: "A cosa serve la respirazione 4-4-4-4?", a: [
+                    { t: "Ossigenare i muscoli", c: false, r: "No." },
+                    { t: "Ridurre lo stress e il battito", c: true, r: "Calma il sistema nervoso." },
+                    { t: "Apnea", c: false, r: "No." },
+                    { t: "Scaldarsi", c: false, r: "No." }
+                ]},
+                { q: "Perché non togliere un tornello?", a: [
+                    { t: "Difficile rimetterlo", c: false, r: "No." },
+                    { t: "Rilascio tossine (shock metabolico)", c: true, r: "Il sangue stagnante è tossico." },
+                    { t: "Fa male", c: false, r: "Irrilevante." },
+                    { t: "Non è pericoloso", c: false, r: "È letale." }
+                ]},
+                { q: "Nella fase Orientamento, cosa fa il cervello?", a: [
+                    { t: "Analizza perfettamente", c: false, r: "Magari." },
+                    { t: "Sovrascrive la realtà con una favola", c: true, r: "Nega il pericolo per evitare stress." },
+                    { t: "Agisce subito", c: false, r: "Spesso si blocca." },
+                    { t: "Spegne i sensi", c: false, r: "No." }
+                ]},
+                { q: "Perché l'ipotermia è un killer?", a: [
+                    { t: "Fa dormire", c: false, r: "No." },
+                    { t: "Blocca la coagulazione del sangue", c: true, r: "Il sangue diventa fluido e non si ferma." },
+                    { t: "Attira predatori", c: false, r: "No." },
+                    { t: "Allucinazioni", c: false, r: "Non è la causa di morte primaria." }
+                ]},
+                { q: "Quando convertire un tornello da soli?", a: [
+                    { t: "Se fa male", c: false, r: "No." },
+                    { t: "Solo in isolamento totale senza soccorsi", c: true, r: "Manovra estrema per salvare l'arto." },
+                    { t: "Sempre dopo 15 min", c: false, r: "Mai." },
+                    { t: "Se smette di sanguinare", c: false, r: "Rischioso verificare." }
+                ]}
+            ];
+
+            var currentIdx = 0;
+            var score = 0;
+
+            // DOM Elements
+            var els = {
+                startScreen: document.getElementById('start-screen'),
+                quizScreen: document.getElementById('question-screen'),
+                resultScreen: document.getElementById('result-screen'),
+                qText: document.getElementById('question-text'),
+                qCounter: document.getElementById('question-counter'),
+                btnsArea: document.getElementById('answer-buttons'),
+                feedback: document.getElementById('feedback-text'),
+                nextBtn: document.getElementById('next-button'),
+                scoreText: document.getElementById('score-text'),
+                summary: document.getElementById('result-summary')
+            };
+
+            document.getElementById('start-button').onclick = startQuiz;
+            els.nextBtn.onclick = nextQuestion;
+            document.getElementById('restart-button').onclick = startQuiz;
+
+            function startQuiz() {
+                currentIdx = 0;
+                score = 0;
+                els.resultScreen.classList.add('hidden');
+                els.startScreen.classList.add('hidden');
+                els.quizScreen.classList.remove('hidden');
+                showQuestion();
+            }
+
+            function showQuestion() {
+                resetState();
+                var q = questions[currentIdx];
+                els.qCounter.innerText = "Domanda " + (currentIdx + 1) + " / " + questions.length;
+                els.qText.innerText = q.q;
+
+                q.a.forEach(function(ans) {
+                    var btn = document.createElement('button');
+                    btn.innerText = ans.t;
+                    btn.classList.add('quiz-btn');
+                    btn.onclick = function() { selectAnswer(btn, ans); };
+                    els.btnsArea.appendChild(btn);
+                });
+            }
+
+            function resetState() {
+                els.nextBtn.classList.add('hidden');
+                els.feedback.classList.add('hidden');
+                els.btnsArea.innerHTML = '';
+            }
+
+            function selectAnswer(btn, ans) {
+                // Disabilita tutti
+                var buttons = els.btnsArea.getElementsByTagName('button');
+                for(var i=0; i<buttons.length; i++) {
+                    buttons[i].disabled = true;
+                    // Evidenzia corretta
+                    if(questions[currentIdx].a[i].c) {
+                        buttons[i].classList.add('correct');
+                    }
+                }
+
+                if(ans.c) {
+                    score++;
+                    btn.classList.add('correct');
+                } else {
+                    btn.classList.add('wrong');
+                }
+
+                els.feedback.innerText = ans.r;
+                els.feedback.classList.remove('hidden');
+                els.nextBtn.classList.remove('hidden');
+            }
+
+            function nextQuestion() {
+                currentIdx++;
+                if(currentIdx < questions.length) {
+                    showQuestion();
+                } else {
+                    showResults();
+                }
+            }
+
+            function showResults() {
+                els.quizScreen.classList.add('hidden');
+                els.resultScreen.classList.remove('hidden');
+                // Forza il display flex per il layout
+                els.resultScreen.style.display = "flex";
+
+                var pct = Math.round((score / questions.length) * 100);
+                els.scoreText.innerText = score + " / " + questions.length + " (" + pct + "%)";
+
+                var title = "";
+                var desc = "";
+
+                if(pct <= 20) {
+                    title = "Carne Morta";
+                    desc = "Non hai idea di cosa ti aspetta. Sei un pericolo per te stesso.";
+                } else if(pct < 40) {
+                    title = "Civile Stordito";
+                    desc = "Il pregiudizio di normalità ti ha fregato. Rileggi i protocolli.";
+                } else if(pct < 70) {
+                    title = "Consapevole";
+                    desc = "Hai le basi, ma sotto stress potresti esitare.";
+                } else if(pct < 90) {
+                    title = "Pronto all'Azione";
+                    desc = "Ottima preparazione. Sei una risorsa.";
+                } else {
+                    title = "Lupo Solitario";
+                    desc = "Mente blindata. Sei pronto per l'incubo.";
+                }
+
+                els.summary.innerText = "Risultato: " + title + ". " + desc;
+                
+                // Aggiorna variabile globale per condivisione
+                window.finalResultText = "Ho ottenuto il risultato: " + title + " (" + pct + "%) al test di Medicina Tattica di Spirito Indomito!";
+            }
+        });
+    </script>
+</div>
+</div>
+<div class='post-bottom'>
+  </div>
+
+<style>
+  .si-privacy-footer { max-width: 760px; margin: 20px auto 12px; text-align: center; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #94a3b8; }
+  .si-privacy-link { background: none; border: none; color: #60a5fa; text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+  .si-privacy-backdrop { position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .si-privacy-backdrop.open { display: flex; }
+  .si-privacy-box { background: #1e293b; border: 1px solid #334155; border-radius: 14px; max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 22px; color: #cbd5e1; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 1.55; text-align: left; }
+  .si-privacy-box h3 { color: #93c5fd; margin: 0 0 10px; font-size: 18px; }
+  .si-privacy-box h4 { color: #f1f5f9; margin: 14px 0 4px; font-size: 14px; }
+  .si-privacy-box ul { margin: 4px 0 8px; padding-left: 20px; }
+  .si-privacy-box li { margin-bottom: 4px; }
+  .si-privacy-close { margin-top: 14px; padding: 8px 18px; border-radius: 8px; border: none; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+</style>
+<footer class="si-privacy-footer">
+  <span>Nessun cookie • Nessun dato salvato • </span>
+  <button type="button" class="si-privacy-link" onclick="document.getElementById('siPrivacyModal').classList.add('open')">Privacy &amp; Note Legali</button>
+</footer>
+<div id="siPrivacyModal" class="si-privacy-backdrop" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="si-privacy-box">
+    <h3>Privacy Policy &amp; Note Legali</h3>
+    <p><strong>Titolare del trattamento:</strong> Michele Rosati (<span id="siPrivacyEmail"></span>)</p>
+    <h4>Dati trattati &amp; Cookie (Art. 13 GDPR)</h4>
+    <ul>
+      <li>Il quiz funziona al 100% in locale nel tuo browser: nessuna registrazione, nessun cookie, nessun <code>localStorage</code>, nessun tracker e nessuna chiamata a CDN esterni.</li>
+      <li>Ospitato su GitHub Pages (GitHub, Inc.), che può registrare log tecnici di connessione HTTPS per finalità di sicurezza.</li>
+    </ul>
+    <h4>Diritti (Artt. 15–22 GDPR)</h4>
+    <p>Puoi contattare il Titolare via email o proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;text-decoration:underline;">Garante Privacy</a>.</p>
+    <h4>Disclaimer</h4>
+    <p>Quiz gratuito a mero scopo ricreativo e divulgativo: <strong>non costituisce un test psicologico o clinico né una guida professionale di sicurezza o sopravvivenza</strong>.</p>
+    <button type="button" class="si-privacy-close" onclick="document.getElementById('siPrivacyModal').classList.remove('open')">Chiudi</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var e = ['info.michele.rosati', 'gmail.com'].join('@');
+    var el = document.getElementById('siPrivacyEmail');
+    if (el) el.innerHTML = '<a href="mailto:' + e + '" style="color:#93c5fd;text-decoration:underline;">' + e + '</a>';
+  })();
+</script>
+
+</body>
+</html>
